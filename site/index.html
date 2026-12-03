@@ -14,6 +14,12 @@
   }
 
   @font-face {
+    font-family: "Cinzel";
+    src: url("fonts/Cinzel.ttf") format("truetype");
+    font-weight: 400 900;
+  }
+
+  @font-face {
     font-family: "Alfa Slab One";
     src: url("fonts/AlfaSlabOne-Regular.ttf") format("truetype");
   }
@@ -65,7 +71,7 @@
     padding: 0;
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
     gap: 1.5rem;
   }
 
@@ -98,6 +104,12 @@
   .links .title {
     font-family: "New Rocker", sans-serif;
     font-size: 1.75rem;
+  }
+
+  .links .title.cinzel {
+    font-family: "Cinzel", serif;
+    font-weight: 700;
+    font-variant: small-caps;
   }
 
   .meta-links {
@@ -144,6 +156,12 @@
   </header>
   <hr>
   <ul class="links">
+    <li>
+      <a href="https://blackchip.org/town-hall">
+        <img src="images/townhall.png" alt="Town Hall icon">
+        <span class="title cinzel">Town Hall</span>
+      </a>
+    </li>
     <li>
       <a href="https://blackchip.org/rumble31">
         <img src="images/rumble31.png" alt="Rumble 31 icon">

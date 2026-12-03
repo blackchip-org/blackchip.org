@@ -9,9 +9,9 @@ reads "Licenses", using the Alfa Slab One font.
 
 Below the header, side by side, is a list box containing all the items
 that have a license, and a text panel containing the contents of the
-license. These are populated using the licenses.json file found in the
-root directory of the repository. The list is sorted alphabetically by
-item name.
+license. These are populated using the licenses.json file found at the
+root of the site directory. The list is sorted alphabetically by item
+name.
 
 The "blackchip.org" entry is selected by default, with its license text
 already shown in the text panel. Clicking a different item in the list

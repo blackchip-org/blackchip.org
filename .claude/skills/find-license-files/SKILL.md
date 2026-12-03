@@ -1,16 +1,19 @@
 ---
 name: find-license-files
-description: Scan the repository for dedicated third-party license files (LICENSE, COPYING, NOTICE, *.OFL.txt, and similar) and regenerate the root-level licenses.json manifest that maps each licensed item (fonts, vendored assets, bundled third-party code, etc.) to its license type and license text path. Use this whenever the user asks to find, list, catalog, or inventory license files, wants to know what third-party assets need attribution, mentions licenses.json, or is preparing a repo for release/distribution and needs its licensing situation documented. Do not use this for auditing npm/package-manager dependency licenses (that's a different concern) — this skill is for license files that live in the repository itself.
+description: Scan the repository for dedicated third-party license files (LICENSE, COPYING, NOTICE, *.OFL.txt, and similar) and regenerate the site/licenses.json manifest that maps each licensed item (fonts, vendored assets, bundled third-party code, etc.) to its license type and license text path. Use this whenever the user asks to find, list, catalog, or inventory license files, wants to know what third-party assets need attribution, mentions licenses.json, or is preparing a repo for release/distribution and needs its licensing situation documented. Do not use this for auditing npm/package-manager dependency licenses (that's a different concern) — this skill is for license files that live in the repository itself.
 ---
 
 # Find License Files
 
-Produce `licenses.json` at the repository root: a JSON array of
+Produce `site/licenses.json`: a JSON array of
 `{ "name": ..., "license": ..., "text": ... }` objects, one per dedicated
 license file found in the repo, where `name` is a human-readable name for
 the thing the license covers, `license` is the license type (e.g. `"MIT"`,
 `"OFL-1.1"`, `"GPL-3.0"`), and `text` is the license file's path relative
-to the repo root (e.g. `"assets/ComicNeue.OFL.txt"`).
+to the `site` directory (e.g. `"fonts/ComicNeue.OFL.txt"`) — `site/licenses.html`
+fetches this path directly over HTTP, so it must resolve from the site's
+own root, not the repo root. Only license files that live inside `site/`
+are reachable this way; skip (or flag) a candidate found outside `site/`.
 
 This only covers **dedicated license files** — a standalone file whose
 content *is* a license (LICENSE, COPYING, NOTICE, an OFL file, etc.). It
@@ -83,17 +86,17 @@ merely *mention* a license in passing, e.g. a changelog entry).
 
 ## Step 4: Write licenses.json
 
-Write the final array to `licenses.json` at the repository root, pretty-printed
-with 2-space indentation, sorted by `text` path. Each entry has exactly
-three fields, in this order:
+Write the final array to `site/licenses.json`, pretty-printed with 2-space
+indentation, sorted by `text` path. Each entry has exactly three fields,
+in this order:
 
 ```json
 {
   "name": "Comic Neue Font",
   "license": "OFL-1.1",
-  "text": "assets/ComicNeue.OFL.txt"
+  "text": "fonts/ComicNeue.OFL.txt"
 }
 ```
 
-Overwrite any existing `licenses.json` — this is a full regeneration, not
-an incremental update.
+Overwrite any existing `site/licenses.json` — this is a full regeneration,
+not an incremental update.

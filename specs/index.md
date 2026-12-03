@@ -9,6 +9,10 @@ reads "blackchip.org".
 
 A list of links then follows:
 
+- Town Hall: Use the images/townhall.png icon (an in-game screenshot of the
+town hall building) and for the title use the Cinzel font (small caps,
+bold), matching the wordmark on the game's own title screen. Links to
+https://blackchip.org/town-hall.
 - Rumble 31: Use the images/rumble31.png icon and for the title use the
 New Rocker font.
 
